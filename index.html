@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Neon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ================= LOGIN ================= -->
+    <div id="login-container" class="box active">
+      <h1>Fazer Login</h1>
+
+      <input type="email" id="login-email" placeholder="Seu email">
+      <input type="password" id="login-senha" placeholder="Sua senha">
+
+      <button id="btn-login">Entrar</button>
+
+      <p class="toggle">
+        Não tem conta? <span id="go-register">Clique aqui.</span>
+      </p>
+
+      <div class="social">
+        <div class="circle google" id="google-login" title="Login com Google"></div>
+        <div class="circle facebook" id="facebook-login" title="Login com Facebook"></div>
+        <div class="circle twitter" id="twitter-login" title="Login com Twitter"></div>
+      </div>
+    </div>
+
+    <!-- ================= REGISTRO ================= -->
+    <div id="register-container" class="box">
+      <h1>Criar Conta</h1>
+
+      <input type="text" id="register-nome" placeholder="Seu nome">
+      <input type="email" id="register-email" placeholder="Seu email">
+      <input type="password" id="register-senha" placeholder="Sua senha">
+
+      <button id="btn-register">Criar Conta</button>
+
+      <p class="toggle">
+        Já tem conta? <span id="go-login">Clique aqui.</span>
+      </p>
+
+      <div class="social">
+        <div class="circle google" id="google-register" title="Criar com Google"></div>
+        <div class="circle facebook" id="facebook-register" title="Criar com Facebook"></div>
+        <div class="circle twitter" id="twitter-register" title="Criar com Twitter"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+body {
+  margin: 0;
+  background: #1e1e1e;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 360px;
+}
+
+/* ================= BOX ================= */
+.box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+}
+
+.box.active {
+  display: block;
+}
+
+/* Fundo interno da box */
+.box::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  background: #01010f;
+  border-radius: 16px;
+  z-index: -1;
+}
+
+/* LED RGB dinâmico nas bordas com mudança de cor */
+.box::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    red,
+    orange,
+    yellow,
+    green,
+    cyan,
+    blue,
+    purple,
+    red
+  );
+  background-size: 400%;
+  animation: ledRGB 8s linear infinite, hueRotate 1s linear infinite;
+  border-radius: 20px;
+}
+
+/* Animação do gradiente passando pelas bordas */
+@keyframes ledRGB {
+  0% { background-position: 0% 0%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* Animação de mudança contínua de cor */
+@keyframes hueRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ================= INPUTS ================= */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= BOTÕES ================= */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: dodgerblue;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+button:hover {
+  background: #1877fc;
+}
+
+/* ================= TOGGLE ================= */
+.toggle {
+  margin-top: 15px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.toggle span {
+  color: #4dc4ff;
+  cursor: pointer;
+}
+
+/* ================= BOLINHAS SOCIAIS ================= */
+.social {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #111;
+  border: 2px solid #00eaff;
+  cursor: pointer;
+  background-size: 60%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: 0.3s;
+}
+
+.circle:hover {
+  transform: scale(1.1);
+  background-color: #00eaff33;
+}
+
+/* Logos das redes */
+.google { background-image: url('https://cdn-icons-png.flaticon.com/512/300/300221.png'); }
+.facebook { background-image: url('https://cdn-icons-png.flaticon.com/512/5968/5968764.png'); }
+.twitter { background-image: url('https://cdn-icons-png.flaticon.com/512/733/733579.png'); }
